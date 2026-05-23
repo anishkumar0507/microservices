@@ -1,0 +1,24 @@
+{
+  "specialties": [
+    {"slug":"cardiologist","name":"Cardiologist","plural":"Cardiologists","type":"Specialist","searches":["heart doctor","cardiologist near me"],"concern":"heart health","value":350},
+    {"slug":"dermatologist","name":"Dermatologist","plural":"Dermatologists","type":"Specialist","searches":["skin doctor","dermatologist near me"],"concern":"skin conditions","value":280},
+    {"slug":"family-medicine","name":"Family Medicine Physician","plural":"Family Medicine Physicians","type":"Primary Care","searches":["family doctor","primary care near me"],"concern":"general health","value":200},
+    {"slug":"general-practitioner","name":"General Practitioner","plural":"General Practitioners","type":"Primary Care","searches":["GP near me","general doctor"],"concern":"general health","value":190},
+    {"slug":"pediatrician","name":"Pediatrician","plural":"Pediatricians","type":"Primary Care","searches":["children's doctor","pediatrician near me"],"concern":"child health","value":220},
+    {"slug":"obgyn","name":"OB/GYN","plural":"OB/GYNs","type":"Specialist","searches":["women's doctor","gynecologist near me"],"concern":"women's health","value":290},
+    {"slug":"orthopedic-surgeon","name":"Orthopedic Surgeon","plural":"Orthopedic Surgeons","type":"Surgeon","searches":["bone doctor","orthopedic near me"],"concern":"joint and bone health","value":400},
+    {"slug":"neurologist","name":"Neurologist","plural":"Neurologists","type":"Specialist","searches":["brain doctor","neurologist near me"],"concern":"neurological conditions","value":380},
+    {"slug":"psychiatrist","name":"Psychiatrist","plural":"Psychiatrists","type":"Specialist","searches":["mental health doctor","psychiatrist near me"],"concern":"mental health","value":300},
+    {"slug":"gastroenterologist","name":"Gastroenterologist","plural":"Gastroenterologists","type":"Specialist","searches":["stomach doctor","GI doctor near me"],"concern":"digestive health","value":320},
+    {"slug":"ophthalmologist","name":"Ophthalmologist","plural":"Ophthalmologists","type":"Specialist","searches":["eye doctor","eye specialist near me"],"concern":"eye health","value":260},
+    {"slug":"urologist","name":"Urologist","plural":"Urologists","type":"Specialist","searches":["urologist near me","bladder doctor"],"concern":"urological health","value":310},
+    {"slug":"oncologist","name":"Oncologist","plural":"Oncologists","type":"Specialist","searches":["cancer doctor","oncologist near me"],"concern":"cancer treatment","value":500},
+    {"slug":"pulmonologist","name":"Pulmonologist","plural":"Pulmonologists","type":"Specialist","searches":["lung doctor","pulmonologist near me"],"concern":"lung health","value":330},
+    {"slug":"endocrinologist","name":"Endocrinologist","plural":"Endocrinologists","type":"Specialist","searches":["diabetes doctor","endocrinologist near me"],"concern":"hormonal health","value":290},
+    {"slug":"rheumatologist","name":"Rheumatologist","plural":"Rheumatologists","type":"Specialist","searches":["arthritis doctor","rheumatologist near me"],"concern":"joint conditions","value":310},
+    {"slug":"dentist","name":"Dentist","plural":"Dentists","type":"Dental","searches":["dentist near me","local dentist"],"concern":"dental health","value":250},
+    {"slug":"oral-surgeon","name":"Oral Surgeon","plural":"Oral Surgeons","type":"Dental","searches":["oral surgeon near me","tooth extraction"],"concern":"oral surgery","value":400},
+    {"slug":"plastic-surgeon","name":"Plastic Surgeon","plural":"Plastic Surgeons","type":"Surgeon","searches":["plastic surgeon near me","cosmetic surgeon"],"concern":"cosmetic procedures","value":600},
+    {"slug":"internal-medicine","name":"Internal Medicine Physician","plural":"Internal Medicine Physicians","type":"Primary Care","searches":["internist near me","internal medicine doctor"],"concern":"adult health","value":210}
+  ]
+}
