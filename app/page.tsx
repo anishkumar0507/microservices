@@ -262,7 +262,7 @@ export default function HomePage() {
                 loading
                   ? 'bg-slate-400 cursor-not-allowed'
                   : 'bg-slate-900 hover:bg-emerald-600 active:scale-95'
-              }`}
+              }`} 
             >
               {loading ? (
                 <>
