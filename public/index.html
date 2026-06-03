@@ -2010,6 +2010,135 @@ function showRes(d,p){
   var ecSub=document.getElementById('ec-sub-text');
   if(ecSub&&sp)ecSub.textContent='We\u2019ll send you the exact steps to fix each issue \u2014 written specifically for '+sp+'s in '+ct+'.';
   document.getElementById('rs').scrollIntoView({behavior:'smooth',block:'start'});
+
+  // Only show if website URL is available
+  var websiteUrl = d.website || '';
+  if (!websiteUrl) return;
+
+  // Create SEO section
+  var seoSection = document.createElement('div');
+  seoSection.id = 'seo-analysis-section';
+  seoSection.style.cssText = 'margin-top:1rem;margin-bottom:1rem;';
+
+  seoSection.innerHTML = `
+    <button
+      id="seo-toggle-btn"
+      onclick="toggleSEOPanel()"
+      style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;background:var(--navy);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:background .15s;"
+      onmouseover="this.style.background='var(--navy-light)'"
+      onmouseout="this.style.background='var(--navy)'"
+      type="button"
+    >
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+        </svg>
+        <span id="seo-btn-text">View SEO Analysis for your website</span>
+      </div>
+      <svg id="seo-chevron" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="transition:transform .2s;flex-shrink:0;">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </button>
+
+    <div id="seo-panel" style="display:none;margin-top:8px;border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+
+      <!-- Loading skeleton -->
+      <div id="seo-loading" style="padding:24px;display:none;">
+        <div style="height:14px;background:#e2e8f0;border-radius:4px;width:33%;margin-bottom:12px;animation:pulse 1.5s infinite;"></div>
+        <div style="height:32px;background:#e2e8f0;border-radius:4px;width:25%;margin-bottom:16px;animation:pulse 1.5s infinite;"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+          <div style="height:64px;background:#f1f5f9;border-radius:8px;animation:pulse 1.5s infinite;"></div>
+          <div style="height:64px;background:#f1f5f9;border-radius:8px;animation:pulse 1.5s infinite;"></div>
+          <div style="height:64px;background:#f1f5f9;border-radius:8px;animation:pulse 1.5s infinite;"></div>
+        </div>
+      </div>
+
+      <!-- Error state -->
+      <div id="seo-error" style="display:none;padding:20px;background:#fef2f2;border-bottom:1px solid #fca5a5;">
+        <p id="seo-error-text" style="font-size:13px;color:#b91c1c;font-weight:500;margin:0;"></p>
+      </div>
+
+      <!-- Result -->
+      <div id="seo-result" style="display:none;">
+        <!-- Score header -->
+        <div style="background:var(--warm-white);padding:20px 24px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <p style="font-size:11px;color:var(--slate-muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600;margin:0 0 4px;">Website analyzed</p>
+            <p id="seo-website-url" style="font-size:13px;font-weight:500;color:var(--navy);margin:0;word-break:break-all;"></p>
+          </div>
+          <div style="text-align:right;">
+            <div style="display:flex;align-items:baseline;gap:6px;">
+              <span id="seo-score-num" style="font-size:2.5rem;font-weight:800;font-family:'DM Mono',monospace;line-height:1;"></span>
+              <span id="seo-score-grade" style="font-size:13px;color:var(--slate-light);"></span>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:20px 24px;">
+          <!-- Progress bar -->
+          <div style="height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:20px;">
+            <div id="seo-progress-bar" style="height:100%;border-radius:99px;transition:width .7s ease;width:0%;"></div>
+          </div>
+
+          <!-- Summary counts -->
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px;">
+            <div style="background:var(--red-light);border:1px solid var(--red-border);border-radius:10px;padding:14px;text-align:center;">
+              <p id="seo-issues-count" style="font-size:1.5rem;font-weight:800;color:var(--red);margin:0;line-height:1;"></p>
+              <p style="font-size:11px;font-weight:600;color:#991b1b;margin:4px 0 0;">Issues found</p>
+            </div>
+            <div style="background:var(--green-light);border:1px solid #6ee7b7;border-radius:10px;padding:14px;text-align:center;">
+              <p id="seo-strengths-count" style="font-size:1.5rem;font-weight:800;color:var(--green-dark);margin:0;line-height:1;"></p>
+              <p style="font-size:11px;font-weight:600;color:#085041;margin:4px 0 0;">Strengths</p>
+            </div>
+            <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:10px;padding:14px;text-align:center;">
+              <p id="seo-recs-count" style="font-size:1.5rem;font-weight:800;color:#1d4ed8;margin:0;line-height:1;"></p>
+              <p style="font-size:11px;font-weight:600;color:#1e40af;margin:4px 0 0;">Recommendations</p>
+            </div>
+          </div>
+
+          <!-- Issues -->
+          <div id="seo-issues-wrap" style="margin-bottom:16px;">
+            <h4 style="font-size:13px;font-weight:700;color:var(--navy);margin:0 0 10px;display:flex;align-items:center;gap:6px;">
+              <span style="width:20px;height:20px;background:var(--red);color:#fff;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;">!</span>
+              Issues
+            </h4>
+            <div id="seo-issues-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+
+          <!-- Strengths -->
+          <div id="seo-strengths-wrap" style="margin-bottom:16px;">
+            <h4 style="font-size:13px;font-weight:700;color:var(--navy);margin:0 0 10px;display:flex;align-items:center;gap:6px;">
+              <span style="width:20px;height:20px;background:var(--green);color:#fff;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;">✓</span>
+              Strengths
+            </h4>
+            <div id="seo-strengths-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+
+          <!-- Recommendations -->
+          <div id="seo-recs-wrap">
+            <h4 style="font-size:13px;font-weight:700;color:var(--navy);margin:0 0 10px;display:flex;align-items:center;gap:6px;">
+              <span style="width:20px;height:20px;background:var(--navy);color:#fff;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;">→</span>
+              Recommendations
+            </h4>
+            <div id="seo-recs-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Insert before the share row
+  var shareRow = document.querySelector('.share-row');
+  if (shareRow) {
+    shareRow.parentNode.insertBefore(seoSection, shareRow);
+  } else {
+    document.getElementById('rs').appendChild(seoSection);
+  }
+
+  // Store website URL for later use
+  window._seoWebsite = websiteUrl;
+  window._seoLoaded = false;
+  window._seoOpen = false;
 }
 
 function stars(r){var f=Math.floor(r),h=r%1>=.5?1:0;return'\u2605'.repeat(f)+(h?'\u00bd':'')+'\u2606'.repeat(5-f-h);}
@@ -2459,6 +2588,118 @@ function tFaq(btn){
   document.querySelectorAll('.faq-q').forEach(function(x){x.classList.remove('open');x.setAttribute('aria-expanded','false');});
   if(!isOpen){a.classList.add('open');btn.classList.add('open');btn.setAttribute('aria-expanded','true');}
 }
+
+function toggleSEOPanel() {
+  var panel = document.getElementById('seo-panel');
+  var chevron = document.getElementById('seo-chevron');
+  var btnText = document.getElementById('seo-btn-text');
+
+  window._seoOpen = !window._seoOpen;
+
+  if (window._seoOpen) {
+    panel.style.display = 'block';
+    chevron.style.transform = 'rotate(180deg)';
+    if (!window._seoLoaded) {
+      fetchSEOAnalysis();
+    }
+  } else {
+    panel.style.display = 'none';
+    chevron.style.transform = 'rotate(0deg)';
+  }
+}
+
+async function fetchSEOAnalysis() {
+  var url = window._seoWebsite;
+  if (!url) return;
+
+  // Show loading
+  document.getElementById('seo-loading').style.display = 'block';
+  document.getElementById('seo-error').style.display = 'none';
+  document.getElementById('seo-result').style.display = 'none';
+  document.getElementById('seo-btn-text').textContent = 'Analyzing your website SEO...';
+
+  try {
+    var res = await fetch('/api/seo-analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: url })
+    });
+
+    var json = await res.json();
+
+    if (!res.ok || !json.success) {
+      throw new Error(json.message || 'SEO analysis failed.');
+    }
+
+    var data = json.data;
+    window._seoLoaded = true;
+
+    // Hide loading, show result
+    document.getElementById('seo-loading').style.display = 'none';
+    document.getElementById('seo-result').style.display = 'block';
+    document.getElementById('seo-btn-text').textContent = 'View SEO Analysis for your website';
+
+    // Score color
+    var score = data.seoScore || 0;
+    var scoreColor = score >= 80 ? '#00A878' : score >= 60 ? '#D97706' : score >= 40 ? '#EA580C' : '#DC2626';
+    var barColor = score >= 80 ? '#00A878' : score >= 60 ? '#EF9F27' : score >= 40 ? '#EA580C' : '#DC2626';
+    var grade = score >= 90 ? 'A' : score >= 75 ? 'B' : score >= 60 ? 'C' : score >= 40 ? 'D' : 'F';
+
+    // Fill score
+    document.getElementById('seo-website-url').textContent = url;
+    var scoreEl = document.getElementById('seo-score-num');
+    scoreEl.textContent = score;
+    scoreEl.style.color = scoreColor;
+    document.getElementById('seo-score-grade').textContent = '/ 100 · Grade ' + grade;
+
+    // Progress bar
+    var bar = document.getElementById('seo-progress-bar');
+    bar.style.background = barColor;
+    setTimeout(function() { bar.style.width = score + '%'; }, 100);
+
+    // Counts
+    document.getElementById('seo-issues-count').textContent = (data.issues || []).length;
+    document.getElementById('seo-strengths-count').textContent = (data.strengths || []).length;
+    document.getElementById('seo-recs-count').textContent = (data.recommendations || []).length;
+
+    // Issues list
+    var issuesList = document.getElementById('seo-issues-list');
+    issuesList.innerHTML = '';
+    (data.issues || []).forEach(function(issue) {
+      var div = document.createElement('div');
+      div.style.cssText = 'background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:0 8px 8px 0;padding:10px 14px;';
+      div.innerHTML = '<p style="font-size:13px;color:#991b1b;margin:0;">' + escH(issue) + '</p>';
+      issuesList.appendChild(div);
+    });
+
+    // Strengths list
+    var strengthsList = document.getElementById('seo-strengths-list');
+    strengthsList.innerHTML = '';
+    (data.strengths || []).forEach(function(strength) {
+      var div = document.createElement('div');
+      div.style.cssText = 'background:var(--green-light);border:1px solid #6ee7b7;border-left:4px solid #00A878;border-radius:0 8px 8px 0;padding:10px 14px;';
+      div.innerHTML = '<p style="font-size:13px;color:#085041;margin:0;">' + escH(strength) + '</p>';
+      strengthsList.appendChild(div);
+    });
+
+    // Recommendations list
+    var recsList = document.getElementById('seo-recs-list');
+    recsList.innerHTML = '';
+    (data.recommendations || []).forEach(function(rec) {
+      var div = document.createElement('div');
+      div.style.cssText = 'background:var(--warm-white);border:1px solid var(--border);border-radius:8px;padding:10px 14px;';
+      div.innerHTML = '<p style="font-size:13px;color:var(--slate);margin:0;">' + escH(rec) + '</p>';
+      recsList.appendChild(div);
+    });
+
+  } catch (err) {
+    document.getElementById('seo-loading').style.display = 'none';
+    document.getElementById('seo-error').style.display = 'block';
+    document.getElementById('seo-error-text').textContent = (err && err.message) || 'SEO analysis failed. Please try again.';
+    document.getElementById('seo-btn-text').textContent = 'View SEO Analysis for your website';
+  }
+}
+
 </script>
 </body>
 </html>

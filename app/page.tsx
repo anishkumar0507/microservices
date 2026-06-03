@@ -45,6 +45,7 @@ export default function HomePage() {
     doctor: '',
     specialty: '',
     city: '',
+    website: '',
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -56,14 +57,12 @@ export default function HomePage() {
       ...prev,
       [name]: value,
     }));
-    // Clear error when user starts typing
     if (error) setError(null);
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // Validate required fields
     if (!formData.doctor.trim() || !formData.specialty.trim() || !formData.city.trim()) {
       setError('Please fill in all required fields.');
       return;
@@ -104,7 +103,6 @@ export default function HomePage() {
     }
   };
 
-  // If we have results, show the audit results component
   if (result) {
     return (
       <main className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-8 px-4">
@@ -112,16 +110,11 @@ export default function HomePage() {
           <button
             onClick={() => {
               setResult(null);
-              setFormData({ doctor: '', specialty: '', city: '' });
+              setFormData({ doctor: '', specialty: '', city: '', website: '' });
             }}
             className="text-slate-600 hover:text-slate-900 font-medium text-sm flex items-center gap-2"
           >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
             Back to Search
@@ -139,14 +132,13 @@ export default function HomePage() {
           improvementSuggestions={result.improvementSuggestions}
           recommendations={result.recommendations}
           quickWins={result.quickWins}
-          website={result.website}
+          website={result.website || formData.website || null}
           mapsUrl={result.mapsUrl}
         />
       </main>
     );
   }
 
-  // Form view
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center py-12 px-4">
       <div className="w-full max-w-md">
@@ -209,6 +201,7 @@ export default function HomePage() {
                 <option value="Dentist">Dentist</option>
                 <option value="Therapist">Therapist</option>
                 <option value="Orthopedist">Orthopedist</option>
+                <option value="Urologist">Urologist</option>
                 <option value="Family Medicine">Family Medicine</option>
               </select>
             </div>
@@ -229,14 +222,26 @@ export default function HomePage() {
               />
             </div>
 
+            {/* Website URL */}
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-2">
+                Website URL <span className="text-slate-400 normal-case font-normal">(optional — for SEO analysis)</span>
+              </label>
+              <input
+                type="text"
+                name="website"
+                value={formData.website}
+                onChange={handleInputChange}
+                placeholder="e.g., https://yourwebsite.com"
+                className="w-full border-2 border-slate-200 rounded-lg px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 transition-all"
+                disabled={loading}
+              />
+            </div>
+
             {/* Error Message */}
             {error && (
               <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded flex items-start gap-3">
-                <svg
-                  className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                >
+                <svg className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                   <path
                     fillRule="evenodd"
                     d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
@@ -261,21 +266,8 @@ export default function HomePage() {
             >
               {loading ? (
                 <>
-                  <svg
-                    className="w-5 h-5 animate-spin"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <circle
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      fill="none"
-                      opacity="0.25"
-                    />
+                  <svg className="w-5 h-5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" fill="none" opacity="0.25" />
                     <path
                       fill="currentColor"
                       d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
@@ -285,18 +277,8 @@ export default function HomePage() {
                 </>
               ) : (
                 <>
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M13 10V3L4 14h7v7l9-11h-7z"
-                    />
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                   </svg>
                   Start Audit
                 </>
@@ -317,7 +299,7 @@ export default function HomePage() {
           </p>
         </div>
 
-        {/* Optional Waitlist Section (kept for legacy onboarding) */}
+        {/* Waitlist Section */}
         <div className="mt-8 px-6 pb-8">
           <div className="bg-white rounded-xl p-4 border border-slate-200">
             <h3 className="text-sm font-semibold text-slate-900 mb-2">Join the Waitlist (optional)</h3>
@@ -329,7 +311,7 @@ export default function HomePage() {
                 aria-label="Waitlist email"
                 placeholder="your@email.com"
                 className="flex-1 border-2 border-slate-200 rounded-lg px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 transition-all"
-                value={('' as string)}
+                value={'' as string}
                 onChange={() => {}}
                 disabled={false}
               />

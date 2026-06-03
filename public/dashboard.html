@@ -646,7 +646,7 @@ function buildReports(reports){
   c.innerHTML=reports.map(function(r){
     var chgN=parseInt(r.change);
     var chgCls=chgN>0?'kc-up':chgN<0?'kc-down':'kc-same';
-    return '<div class="report-item"><div class="ri-left"><h4>Weekly Report &mdash; '+r.date+'</h4><p>Full 5-pillar audit &middot; Competitor analysis &middot; AI fix guide</p></div><div class="ri-score"><div class="n">'+r.score+'</div><div class="l">Score</div></div><span class="ri-change '+chgCls+'">'+r.change+' pts</span><button class="dl-btn" onclick="downloadReport(''+r.auditId+'')" type="button">PDF &darr;</button></div>';
+    return '<div class="report-item"><div class="ri-left"><h4>Weekly Report &mdash; '+r.date+'</h4><p>Full 5-pillar audit &middot; Competitor analysis &middot; AI fix guide</p></div><div class="ri-score"><div class="n">'+r.score+'</div><div class="l">Score</div></div><span class="ri-change '+chgCls+'">'+r.change+' pts</span><button class="dl-btn" onclick="downloadReport(''+r.auditId+'')"" type="button">PDF &darr;</button></div>';
   }).join('');
 }
 
